@@ -2,6 +2,27 @@
 
 Kho mã tái lập toàn bộ thực nghiệm của khảo sát thực nghiệm cho Module 4, AIO 2026 (Conquer, Slot 4). Mục tiêu của kho là để người đọc có thể: (1) đọc ngay kết quả đã chạy trong từng notebook mà không cần GPU, và (2) chạy lại từ đầu trên Google Colab để kiểm chứng từng con số.
 
+[🇬🇧 English Summary](#english-summary) · [🇻🇳 Nội dung đầy đủ (Tiếng Việt)](#câu-hỏi-nghiên-cứu)
+
+## English Summary
+
+This repository provides a reproducible 31-notebook Google Colab benchmark investigating forecast anchoring and observation lag for NLinear and DLinear on sparse, irregularly sampled ICU time series (Module 4, AIO 2026, Conquer, Slot 4).
+
+- **Research questions:**
+  - **H1:** Whether the anchor value subtracted and added back by NLinear governs forecast error on irregularly sampled ICU series—comparing nearest true observation anchoring (**Anchor B**) against last-step anchoring (**Anchor A**)—and at which observation lags gains concentrate.
+  - **H2:** Whether adding a static affine branch (age, sex, height, ICU type; +16 parameters) improves Anchor B trained with Huber loss.
+- **Data & study protocol:** PhysioNet/Computing in Cardiology Challenge 2012 (`set-a` and `set-b`, open access at `https://physionet.org/content/challenge-2012/1.0.0/`, `doi:10.13026/C2301D`; raw data are not bundled and are downloaded to Google Drive by Notebook 02). Fixed hourly grid, 36h input to 12h forecast horizon, 37 ICU channels, patient-level split, train-only normalization, and loss/error scored strictly on observed cells (`n = 1,585` test patient records, `136,752` observed measurements, 5 seeds). The workflow spans 31 sequential notebooks with SHA-256 hypothesis pre-registration (Notebook 27) and Holm–Bonferroni multiple-testing control (Notebook 31).
+- **Headline test-set results** (point-averaged MSE and MAE on the standardized scale; `n = 1,585` records, `136,752` observed points, 5 seeds):
+  - **Persistence baseline** (Notebook 03): MSE `0.578754`, MAE `0.465943`.
+  - **NLinear, Anchor B + Huber (`δ = 1`)** (Notebooks 10, 22): MSE `0.433972 ± 0.000291`, MAE `0.431270` (`-25.0%` MSE and `-7.44%` MAE vs. Persistence).
+  - **NLinear, Anchor A + MSE**: MSE `0.488224`, MAE `0.471729`.
+  - **DLinear, Anchor B + Huber** (Notebook 19): MSE `0.434091`, MAE `0.431355`.
+  - **Huber threshold sweep** (Notebook 28): the pre-registered validation selection rule chose `δ = 2.0` (validation MSE `0.477640` vs. `0.478729` at `δ = 1`); on the test set, `δ = 2.0` vs. `δ = 1` differed by `+0.000748` MSE (`p = 0.0856`, statistically indistinguishable; the Holm family retained `δ = 1` as pre-registered).
+  - **K01 — Anchor B + Huber minus K5 decay baseline** (Notebooks 29, 31): `ΔMSE = −0.042989`, 95% CI `[−0.052008, −0.034116]`, `p_Holm = 0.0012`.
+  - **H2 — static affine branch (+16 parameters)** (Notebooks 30, 31): null result — K03 `p_Holm = 0.5264` and K05 `p_Holm = 0.352` (not significant).
+
+---
+
 ## Câu hỏi nghiên cứu
 
 - **H1.** Với dữ liệu ICU lấy mẫu bất thường, giá trị neo mà NLinear trừ đi và cộng lại có quyết định sai số không? Neo bằng phép đo thật gần nhất (neo B) có tốt hơn neo ở bước cuối (neo A) không, và lợi ích tập trung ở độ trễ quan sát nào?
@@ -144,3 +165,22 @@ Báo cáo cuối: https://drive.google.com/file/d/1wU3lexzK-5TT00WUYe9UcEfNkI6_B
 - Silva, I. et al. (2012) ‘Predicting in-hospital mortality of ICU patients: the PhysioNet/Computing in Cardiology Challenge 2012’, *Computing in Cardiology*, 39, pp. 245 đến 248.
 - Yalavarthi, V.K. et al. (2024) ‘GraFITi: graphs for forecasting irregularly sampled time series’, *AAAI*, 38(15), pp. 16255 đến 16263.
 - Zeng, A. et al. (2023) ‘Are transformers effective for time series forecasting?’, *AAAI*, 37(9), pp. 11121 đến 11128.
+
+## Trích dẫn & Phạm vi nghiên cứu (Citation & Research Scope)
+
+> **Research Scope & Non-Clinical Disclaimer / Phạm vi nghiên cứu & Miễn trừ lâm sàng:**
+> - **EN:** This repository is a retrospective *in silico* methodological benchmark conducted on de-identified public ICU data from the PhysioNet/Computing in Cardiology Challenge 2012 (`doi:10.13026/C2301D`). It is intended solely for academic research and reproducibility; it is **not** a clinical monitoring, diagnostic, or decision-support device and must not be used for patient care.
+> - **VI:** Kho mã này là khảo sát thực nghiệm hồi cứu *in silico* về mặt phương pháp luận trên tập dữ liệu ICU công khai đã khử định danh PhysioNet/Computing in Cardiology Challenge 2012 (`doi:10.13026/C2301D`). Nghiên cứu chỉ phục vụ mục đích học thuật và kiểm chứng tái lập; đây **không** phải là thiết bị theo dõi, chẩn đoán hay hỗ trợ quyết định lâm sàng và không được sử dụng trong chăm sóc bệnh nhân.
+
+Nếu bạn sử dụng kho mã hoặc tham chiếu kết quả nghiên cứu này, vui lòng xem tệp siêu dữ liệu trích dẫn [`CITATION.cff`](./CITATION.cff) hoặc sử dụng mục BibTeX bên dưới. Mã nguồn được phát hành theo giấy phép MIT ([`LICENSE`](./LICENSE)).
+
+```bibtex
+@software{nguyen2026physionet2012,
+  author  = {Nguyen, Van Thuong},
+  title   = {Forecast Anchoring and Observation Lag in Sparse Clinical Time Series: NLinear and DLinear on PhysioNet 2012},
+  year    = {2026},
+  month   = oct,
+  url     = {https://github.com/AIVIETNAM-AIO-ThuongNguyen/aio2026-m4-nlinear-dlinear-physionet2012},
+  license = {MIT}
+}
+```
