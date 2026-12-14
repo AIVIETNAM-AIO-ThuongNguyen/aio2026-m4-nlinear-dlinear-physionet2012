@@ -1,0 +1,32 @@
+cff-version: 1.2.0
+type: software
+message: "If you use this code or refer to this study, please cite it as below."
+title: "Forecast Anchoring and Observation Lag in Sparse Clinical Time Series: NLinear and DLinear on PhysioNet 2012"
+authors:
+  - family-names: "Nguyen"
+    given-names: "Van Thuong"
+date-released: "2026-10-14"
+license: MIT
+repository-code: "https://github.com/AIVIETNAM-AIO-ThuongNguyen/aio2026-m4-nlinear-dlinear-physionet2012"
+abstract: >-
+  Reproducible 31-notebook Google Colab empirical study evaluating forecast
+  anchoring and observation lag for NLinear and DLinear on irregularly sampled
+  ICU time series from the PhysioNet/Computing in Cardiology Challenge 2012
+  (set-a and set-b, doi:10.13026/C2301D). Under a fixed hourly grid (36h input
+  to 12h forecast horizon, 37 ICU channels, patient-level split, train-only
+  normalization, and error evaluated strictly on observed cells across 1,585
+  test patient records / 136,752 observed points and 5 seeds), SHA-256
+  pre-registered hypotheses with Holm-Bonferroni multiple-testing correction
+  show that nearest-observation anchoring (Anchor B) with Huber loss (delta = 1)
+  outperforms the Persistence baseline and the K5 decay baseline, while adding
+  the H2 static affine branch (+16 parameters) yields a null result.
+keywords:
+  - physionet-2012
+  - clinical-time-series
+  - irregular-sampling
+  - nlinear
+  - dlinear
+  - huber-loss
+  - pre-registration
+  - holm-bonferroni
+  - reproducible-research
